@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ثعبان النيون المطور | Neon Snake Deluxe</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-wrapper">
+        <!-- Header & Stats -->
+        <header class="hud">
+            <div class="stat-box">
+                <span class="label">النقاط</span>
+                <span id="score" class="value">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="label">أعلى نتيجة</span>
+                <span id="high-score" class="value">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="label">المستوى</span>
+                <span id="level" class="value">1</span>
+            </div>
+            <div class="stat-box">
+                <span class="label">المضاعف</span>
+                <span id="multiplier" class="value highlight">x1</span>
+            </div>
+            <button id="sound-btn" class="icon-btn" title="تبديل الصوت">🔊</button>
+            <button id="pause-btn" class="icon-btn" title="إيقاف مؤقت">⏸️</button>
+        </header>
+
+        <!-- Active Powerups Bar -->
+        <div id="powerup-bar" class="powerup-bar"></div>
+
+        <!-- Main Canvas Container -->
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="600" height="600"></canvas>
+            
+            <!-- Start Screen Overlay -->
+            <div id="start-screen" class="overlay active">
+                <h1 class="neon-title">ثعبان النيون <span>DELUXE</span></h1>
+                <p class="subtitle">تجربة كلاسيكية بقدرات خارقة ومؤثرات بصرية</p>
+                
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label>وضع اللعب:</label>
+                        <select id="mode-select">
+                            <option value="classic">كلاسيكي (اصطدام بالجدران)</option>
+                            <option value="portal">بوابات (عبور الجدران)</option>
+                            <option value="obstacles">متاهة العوائق</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>الصعوبة:</label>
+                        <select id="difficulty-select">
+                            <option value="easy">سهل</option>
+                            <option value="medium" selected>متوسط</option>
+                            <option value="hard">صعب</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>لون الثعبان:</label>
+                        <select id="skin-select">
+                            <option value="cyber">سايبر أخضر</option>
+                            <option value="plasma">بلازما وردي</option>
+                            <option value="gold">ذهبي ملكي</option>
+                            <option value="ice">جليدي أزرق</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item"><span class="dot apple"></span> تفاحة (+10)</div>
+                    <div class="legend-item"><span class="dot golden"></span> ذهبية (+50)</div>
+                    <div class="legend-item"><span class="dot shield"></span> درع حماية</div>
+                    <div class="legend-item"><span class="dot slow"></span> تبطيء الزمن</div>
+                    <div class="legend-item"><span class="dot double"></span> مضاعف نقاط x2</div>
+                </div>
+
+                <button id="start-btn" class="primary-btn">ابدأ اللعب الآن 🚀</button>
+            </div>
+
+            <!-- Pause Overlay -->
+            <div id="pause-screen" class="overlay">
+                <h2>اللعبة متوقفة مؤقتاً</h2>
+                <button id="resume-btn" class="primary-btn">استمرار ▶️</button>
+                <button id="restart-pause-btn" class="secondary-btn">إعادة البدء 🔄</button>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div id="gameover-screen" class="overlay">
+                <h2 class="danger-title">انتهت اللعبة! 💥</h2>
+                <div class="final-stats">
+                    <p>نتيجتك النهائية: <strong id="final-score">0</strong></p>
+                    <p>أعلى نتيجة: <strong id="final-high-score">0</strong></p>
+                    <p>التفاح المأكول: <strong id="apples-eaten">0</strong></p>
+                </div>
+                <button id="restart-btn" class="primary-btn">العب مرة أخرى 🔄</button>
+            </div>
+        </div>
+
+        <!-- Mobile / On-screen Controls -->
+        <div class="mobile-controls">
+            <button class="d-btn up" data-dir="UP">▲</button>
+            <div class="d-row">
+                <button class="d-btn left" data-dir="LEFT">◀</button>
+                <button class="d-btn down" data-dir="DOWN">▼</button>
+                <button class="d-btn right" data-dir="RIGHT">▶</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
